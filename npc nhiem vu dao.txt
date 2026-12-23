@@ -1,0 +1,71 @@
+# 3D MODEL SPECIFICATION DOCUMENT (FILE SPEC 3D)
+## NHÂN VẬT: CẬU BÉ NÓN LÁ TẠP DỀ (CONICAL HAT BOY CHIBI)
+- **Dự án:** DAU Fishing / 3D Casual Web Game
+- **Nền tảng:** AntiGravity / Blender → Web 3D (`.GLB` / lưu gốc `.BLEND`)
+- **Phong cách:** 3D Stylized Matte Vinyl / Clay Toy (khối bo tròn tối giản, bề mặt lì)
+- **Tư thế gốc:** Relaxed Standing Pose (đứng thẳng tự nhiên, **hai tay thả xuôi dọc theo thân người**, mở nhẹ khoảng 5°–10° so với hông để tránh dính lưới, lòng bàn tay hướng vào trong đùi)
+
+---
+
+## 1. TÀI LIỆU THAM CHIẾU & ĐẶC ĐIỂM NHẬN DIỆN
+- **Ảnh tham chiếu:** `./refs/anh.jpg` (6 góc + bảng mã màu sRGB).
+- **Quy tắc màu (Unlit Albedo):** Không bake bóng đổ/highlight từ ảnh mẫu vào texture; dùng màu phẳng theo bảng HEX Mục 3.
+- **Tạo hình cốt lõi:**
+  - **Nón lá (`Hat_Geo`):** Hình nón trơn phẳng, đỉnh bo mềm, vành rộng che trên tóc và tai. Không dựng nan tre li ti.
+  - **Tóc & Mặt (`Hair_Geo`, `Head_Geo`, `Ear_L/R`):** Tóc ngố nam màu nâu cắt ngang trán, ôm gọn gáy. Mặt da đào bầu bĩnh; **không miệng, không mũi, không lông mày**. Chỉ có 2 mắt chấm bầu dục dọc và 2 má hồng tròn mờ hai bên.
+  - **Trang phục:** Áo sơ mi ngắn tay xanh trơn; tạp dề nâu xám trơn có 2 dây đeo vai phía trước và **nút thắt nơ sau lưng**; quần dài sẫm màu; ủng cổ lửng màu vàng đế phẳng.
+
+---
+
+## 2. HỆ TRỤC TỌA ĐỘ, KÍCH THƯỚC & TỈ LỆ
+- **Hệ trục:** `Right-Handed, Y-Up, +Z Forward`, `1 Unit = 1 Meter` (xuất `.GLB` bật `+Y Up`).
+- **Pivot `[0, 0, 0]`:** Giữa hai chân tại mặt phẳng đáy ủng (`minY = 0.000`).
+- **Bounding Box (ước lượng đồng bộ hệ nhân vật chibi):**
+  - Chiều cao tổng (`Y = 0` → đỉnh nón): **`~1.10 m`**
+  - Đường kính vành nón lá: **`~0.76 m`**
+  - Bề ngang thân (tính cả 2 tay thả xuôi): **`~0.50 m`**
+- **Tỉ lệ chiều dọc:**
+  1. **Ủng vàng & Chân:** `~18%` (`~0.20 m`)
+  2. **Quần dài & Tạp dề/Thân áo:** `~32%` (`~0.35 m`)
+  3. **Mặt & Tóc dưới nón:** `~24%` (`~0.26 m`)
+  4. **Nón lá:** `~26%` (`~0.29 m`)
+
+---
+
+## 3. BẢNG MÃ MÀU CHUẨN (FLAT ALBEDO — sRGB)
+
+| STT | Bộ phận | Mesh áp dụng | Mã HEX | Mã RGB |
+| :--- | :--- | :--- | :--- | :--- |
+| 01 | Nón lá trơn phẳng | `Hat_Geo` | `#D2B074` | `210, 176, 116` |
+| 02 | Tóc ngố nam màu nâu | `Hair_Geo` | `#5B3B2B` | `91, 59, 43` |
+| 03 | Da mặt, tai, tay | `Head_Geo`, `Ear_L/R`, `Arm_L/R` | `#F9D0B8` | `249, 208, 184` |
+| 04 | Áo sơ mi xanh trơn | `Shirt_Geo` | `#4A8A6A` | `74, 138, 106` |
+| 05 | Tạp dề trơn & dây nơ | `Apron_Geo`, `Apron_Bow_Geo` | `#9C8974` | `156, 137, 116` |
+| 06 | Quần dài sẫm màu | `Pants_Geo` | `#2E3E3F` | `46, 62, 63` |
+| 07 | Ủng màu vàng | `Boot_L/R` | `#E5B62B` | `229, 182, 43` |
+| 08 | Má hồng | `Face_Blush_Decal` | `#EC9786` | `236, 151, 134` |
+| 09 | Mắt | `Face_Eyes_Decal` | `#1F1F1F` | `31, 31, 31` |
+
+---
+
+## 4. CHỐNG VỠ HÌNH, ÂM KHỐI & TỐI ƯU MESH
+- **No-Clipping Clearance:**
+  - Đáy ủng đặt phẳng tại `Y = 0.000` (không lún âm).
+  - Tạp dề và dây đai nổi ngoài bề mặt áo sơ mi tối thiểu `0.008 m`; nút thắt nơ sau lưng bám khít mặt sau tạp dề.
+  - Vành nón lá ôm ngoài vỏ tóc tối thiểu `0.008 m` (không để tóc xuyên lên mặt trên nón).
+  - Ống quần cắm gọn vào cổ ủng `~0.015 m` để không hở khe.
+  - Hai cánh tay thả xuôi nhưng giữ khoảng hở thoáng tối thiểu `0.015 m` giữa mặt trong tay/bàn tay với sườn áo và tạp dề (tuyệt đối không dính hoặc xuyên lưới).
+- **Chống Z-Fighting mặt cong:** Không dùng Boolean đục mắt/má hồng. Tách lưới decal uốn cong ôm theo `Head_Geo`, offset `+0.003 m` theo normal, tắt `Cast Shadow`.
+- **Khối kín có độ dày thật (Watertight Manifold):**
+  - Vành nón lá (dày `~0.015 m`), yếm tạp dề & dây đeo (dày `~0.010 m`) phải là khối kín — cấm dùng mặt phẳng 1 lớp (single-sided plane).
+- **Topology & Chuẩn Blender → `.GLB`:**
+  - Ưu tiên **100% Quads**, cấm N-gons `> 4` cạnh; Bevel `2–3 segments` ở vành nón, gấu tạp dề, cổ ủng; tối thiểu `3 edge loops` tại khớp vai, khuỷu tay, háng, gối.
+  - `Apply All Transforms` (`Scale = [1, 1, 1]`), bật `Clipping` trên Mirror Modifier, `Merge by Distance = 0.0001 m`, `Recalculate Outside Normals`, `Delete Loose`, tắt `Double-Sided`.
+  - Polycount mục tiêu: `~4,500 – 7,000 Tris` (`<= 8,000 Tris`).
+  - Material: `Principled BSDF`, quy đổi **sRGB HEX → Linear RGB**, `View Transform = Standard`, `Roughness = 0.90`, `Metalness = 0.00`, `Specular = 0.15`.
+
+---
+
+## 5. HIERARCHY & XUẤT FILE
+- **Root:** `CHR_ConicalHatBoy_Root` chứa `Head_Geo`, `Ear_L/R`, `Hair_Geo`, `Hat_Geo`, `Face_Eyes_Decal`, `Face_Blush_Decal`, `Shirt_Geo`, `Apron_Geo`, `Apron_Bow_Geo`, `Arm_L/R` (bàn tay 5 ngón chibi mập bo tròn, **thả xuôi dọc theo thân người**, lòng bàn tay hướng vào đùi), `Pants_Geo`, `Boot_L/R`.
+- **Xuất `.GLB`:** `+Y Up`, `Apply Modifiers`, `Selected Objects` (không dính đèn/camera/sàn), mục tiêu `< 1.5 MB`.
